@@ -7,14 +7,7 @@ Uncomment Open WebUI to run it.
 
 # Custom Models
 
-The `models/` directory contains Qwen3.5 4B and 9B variants with 16K, 32K, and
-64K contexts. Each uses a batch size of 128 and disables speculative decoding to
-reduce memory usage.
-
-| Base model                   | Variants                                             |
-| ---------------------------- | ---------------------------------------------------- |
-| `jetelain/Qwen3.5-4B:latest` | `qwen3.5-4b-16k`, `qwen3.5-4b-32k`, `qwen3.5-4b-64k` |
-| `jetelain/Qwen3.5-9B:latest` | `qwen3.5-9b-16k`, `qwen3.5-9b-32k`, `qwen3.5-9b-64k` |
+The `models/` directory contains optmized models for low-VRAM systems.
 
 To recreate a variant in the AMD container:
 
@@ -54,8 +47,9 @@ their usual model lists. Thinking mode is also implemented, but its super slow.
 ## Keep small models focused
 
 The GPU catalog's shortened base prompt is also stored in
-[codex/short-instruction.txt](codex/short-instruction.txt) for readability. Keep that file
-and every `base_instructions` entry in `codex/ollama-models.json` identical.
+[codex/short-instruction.txt](codex/short-instruction.txt) for readability. Keep
+that file and every `base_instructions` entry in `codex/ollama-models.json`
+identical.
 
 The full official prompt used by `codex/oss-models.json` is duplicated in
 [codex/official-instruction.txt](codex/official-instruction.txt).

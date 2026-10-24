@@ -1,10 +1,11 @@
 web_search = "disabled"
 check_for_update_on_startup = false
-model = "gpt-oss:20b"
+model = "gpt-oss-20b-16k"
 model_catalog_json = "~/.codex/oss-models.json"
 model_provider = "ollama-remote"
 # GPT-OSS cannot disable thinking; low is its minimum supported effort.
 model_reasoning_effort = "low"
+sandbox_mode = "workspace-write"
 model_supports_reasoning_summaries = true
 
 [model_providers.ollama-remote]

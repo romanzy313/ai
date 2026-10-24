@@ -26,8 +26,8 @@ services:
       - OLLAMA_FLASH_ATTENTION=1
       - OLLAMA_NUM_PARALLEL=1
       - OLLAMA_MAX_LOADED_MODELS=1
-      # Target 2 GiB of VRAM headroom for the desktop and runtime allocations
-      - OLLAMA_GPU_OVERHEAD=2147483648
+      # Target 3 GiB of VRAM headroom for the desktop and runtime allocations
+      - OLLAMA_GPU_OVERHEAD=3221225472
     # wierd params from
     # https://github.com/avnigashi/ollama-rocm-docker/blob/main/docker-compose.yml
     group_add:
