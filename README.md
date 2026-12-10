@@ -40,6 +40,12 @@ codex -p gpu
 codex -p oss
 ```
 
+Both local profiles allow up to 15 minutes without an SSE event while a model
+generates a large tool call. Automatic HTTP and stream retries are disabled so
+failures are reported without repeated reconnects and regenerated commands.
+This does not repair malformed tool-call JSON. Restart Codex after changing
+these profile settings; Ollama does not need a restart.
+
 Use `/model` inside Codex to select a model from the local catalog. The catalog
 replaces the built-in model list for the `gpu` profile; other profiles keep
 their usual model lists. Thinking mode is also implemented, but its super slow.

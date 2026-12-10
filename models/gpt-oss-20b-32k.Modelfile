@@ -2,3 +2,11 @@ FROM gpt-oss:20b
 PARAMETER num_ctx 32768
 PARAMETER num_batch 128
 PARAMETER draft_num_predict 0
+SYSTEM """
+Tool calls must match the supplied tool schemas. For exec_command, send one JSON object with a cmd string, for example {"cmd":"cat main_test.c"}. Do not use a command array or append a closing ] to an object whose cmd value is a string.
+
+To edit files, invoke the installed apply_patch command through exec_command. Use the apply_patch format, not a unified diff with ---/+++ headers and not *** Hunk markers. This is an example of valid exec_command arguments:
+{"cmd":"apply_patch <<'PATCH'\n*** Begin Patch\n*** Update File: example.txt\n@@\n-old value\n+new value\n*** End Patch\nPATCH"}
+
+Replace example.txt and the example lines with the actual file and its existing content. Encode the cmd string once as JSON: \n in JSON becomes a newline in the shell command. Do not double-encode the entire command. Keep C string escapes intact inside the patch. Read the tool result and verify the edited file before reporting completion.
+"""

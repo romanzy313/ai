@@ -13,6 +13,10 @@ name = "Ollama"
 base_url = "http://desktop.home.internal:11434/v1"
 wire_api = "responses"
 requires_openai_auth = false
+# Large local tool calls can take minutes without emitting an SSE event.
+stream_idle_timeout_ms = 900000
+stream_max_retries = 0
+request_max_retries = 0
 
 [features]
 apps = false
